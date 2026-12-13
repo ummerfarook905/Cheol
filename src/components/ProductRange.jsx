@@ -5,6 +5,7 @@ import Ladder from "../assets/ladder/ladder.jpeg";
 import Tray from "../assets/tray/tray2.png";
 import Trunking from "../assets/trunking/trunking2.png";
 import Support from "../assets/support/support2.png";
+import Potting from "../assets/images/Dielectric.png";
 
 const products = [
   {
@@ -40,6 +41,15 @@ const products = [
     image:
       Support,
     full: true,
+  },
+  {
+    id: 5,
+    title: "Dielectric Potting Compound",
+    badge: "IP68 & Beyond",
+    desc: "",
+    image:
+      Potting,
+    contain: true,
   },
 ];
 
@@ -96,8 +106,16 @@ export default function ProductRange() {
 
           {/* Bottom */}
 
-          <div className="lg:col-span-3">
-            <Card {...products[3]} height="h-[260px]" />
+          <div className="lg:col-span-3 grid lg:grid-cols-3 gap-6">
+
+            <div className="lg:col-span-2">
+              <Card {...products[3]} height="h-[320px]" />
+            </div>
+
+            <div>
+              <Card {...products[4]} height="h-[320px]" />
+            </div>
+
           </div>
 
         </div>
@@ -118,18 +136,33 @@ export default function ProductRange() {
   );
 }
 
-function Card({ title, badge, desc, image, height }) {
+function Card({ title, badge, desc, image, height, contain }) {
   return (
     <div
-      className={`relative overflow-hidden rounded-2xl group cursor-pointer ${height}`}
+      className={`relative overflow-hidden rounded-2xl group cursor-pointer ${height} ${
+        contain ? "bg-gradient-to-b from-[#1a4f8a] to-[#06203f]" : ""
+      }`}
     >
-      <img
-        src={image}
-        alt={title}
-        className="absolute inset-0 w-full h-full object-cover transition duration-700 group-hover:scale-110"
-      />
+      {contain ? (
+        // Full product fitted to the card; text overlays the lower part like the other cards
+        <img
+          src={image}
+          alt={title}
+          className="absolute inset-0 h-full w-full object-contain object-top px-3 pt-3 drop-shadow-[0_10px_20px_rgba(0,0,0,0.45)] transition duration-700 group-hover:scale-105"
+        />
+      ) : (
+        <img
+          src={image}
+          alt={title}
+          className="absolute inset-0 w-full h-full object-cover transition duration-700 group-hover:scale-110"
+        />
+      )}
 
-      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent"></div>
+      <div
+        className={`absolute inset-0 bg-gradient-to-t to-transparent ${
+          contain ? "from-black/90 via-black/45" : "from-black/70 via-black/30"
+        }`}
+      ></div>
 
       <div className="absolute inset-0 p-7 flex flex-col justify-end">
 
