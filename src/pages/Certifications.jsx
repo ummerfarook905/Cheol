@@ -10,6 +10,7 @@ import LadderImage from "../assets/ladder/Ladder2.jpeg";
 import TrayImage from "../assets/tray/tray.jpeg";
 import TrunkingImage from "../assets/trunking/trunking.jpeg";
 import SupportImage from "../assets/support/support.jpeg";
+import ProductImage from "../assets/images/Dielectric.png";
 
 // ============================================================
 // QUALITY POINTS
@@ -60,6 +61,11 @@ const standards = [
     image: SupportImage,
     title: "BS 6946:1988",
     subtitle: "Metal Framing Channel",
+  },
+  {
+    image: ProductImage,
+    title: "RoHS · IEC 62321",
+    subtitle: "Dielectric Potting Compound",
   },
 ];
 

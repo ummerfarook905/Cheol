@@ -12,6 +12,7 @@ import CableTray from "./pages/CableTray";
 import CableTrunking from "./pages/CableTrunking";
 import SupportSystem from "./pages/SupportSystem";
 import Certifications from "./pages/Certifications";
+import DielectricPage from "./pages/Dielectric";
 
 function App() {
   return (
@@ -39,6 +40,8 @@ function App() {
             path="/support-system"
             element={<SupportSystem />}
           />
+
+          <Route path="/dielectric-potting-compound" element={<DielectricPage />} />
 
         </Route>
       </Routes>

@@ -21,6 +21,10 @@ const products = [
     name: "Support System",
     path: "/support-system",
   },
+  {
+    name: "Dielectric Potting Compound",
+    path: "/dielectric-potting-compound",
+  },
 ];
 
 export default function ProductsNavbar() {

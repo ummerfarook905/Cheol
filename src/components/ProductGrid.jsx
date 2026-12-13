@@ -3,6 +3,7 @@ import LadderImage from "../assets/ladder/Ladder2.jpeg";
 import TrayImage from "../assets/tray/tray.jpeg";
 import TrunkingImage from "../assets/trunking/trunking.jpeg";
 import SupportImage from "../assets/support/support.jpeg";
+import Dielectric from "../assets/images/Dielectric.png";
 
 const products = [
   {
@@ -33,6 +34,14 @@ const products = [
     description:
       "Structural channels, brackets and support accessories.",
   },
+  {
+    title: "Dielectric Potting Compound",
+    image: Dielectric,
+    route: "/dielectric-potting-compound",
+    description:
+      "High-performance dielectric potting compound for electrical applications.",
+  },
+  
 ];
 
 export default function ProductGrid() {
