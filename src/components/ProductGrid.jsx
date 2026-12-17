@@ -4,6 +4,7 @@ import TrayImage from "../assets/tray/tray.jpeg";
 import TrunkingImage from "../assets/trunking/trunking.jpeg";
 import SupportImage from "../assets/support/support.jpeg";
 import Dielectric from "../assets/images/Dielectric.png";
+import Aerosol from "../assets/thermal/red.png";
 
 const products = [
   {
@@ -40,6 +41,13 @@ const products = [
     route: "/dielectric-potting-compound",
     description:
       "High-performance dielectric potting compound for electrical applications.",
+  },
+  {
+    title: "Thermal Aerosol",
+    image: Aerosol,
+    route: "/thermal-aerosol",
+    description:
+      "Compact Fire Suppression Solution for Equipment",
   },
   
 ];

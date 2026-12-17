@@ -13,6 +13,7 @@ import CableTrunking from "./pages/CableTrunking";
 import SupportSystem from "./pages/SupportSystem";
 import Certifications from "./pages/Certifications";
 import DielectricPage from "./pages/Dielectric";
+import ThermalAerosol from "./pages/ThermalAerosol";
 
 function App() {
   return (
@@ -42,6 +43,8 @@ function App() {
           />
 
           <Route path="/dielectric-potting-compound" element={<DielectricPage />} />
+
+          <Route path="/thermal-aerosol" element={<ThermalAerosol />} />
 
         </Route>
       </Routes>

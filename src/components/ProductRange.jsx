@@ -6,6 +6,7 @@ import Tray from "../assets/tray/tray2.png";
 import Trunking from "../assets/trunking/trunking2.png";
 import Support from "../assets/support/support2.png";
 import Potting from "../assets/images/Dielectric.png";
+import Aerosol from "../assets/thermal/aerosol.png";
 
 const products = [
   {
@@ -49,6 +50,15 @@ const products = [
     desc: "",
     image:
       Potting,
+    contain: true,
+  },
+  {
+    id: 6,
+    title: "Thermal Aerosol Fire Extinguishing Device",
+    badge: "Auto Activation",
+    desc: "",
+    image:
+      Aerosol,
     contain: true,
   },
 ];
@@ -106,15 +116,17 @@ export default function ProductRange() {
 
           {/* Bottom */}
 
-          <div className="lg:col-span-3 grid lg:grid-cols-3 gap-6">
+          <div className="lg:col-span-3">
+            <Card {...products[3]} height="h-[260px]" />
+          </div>
 
-            <div className="lg:col-span-2">
-              <Card {...products[3]} height="h-[320px]" />
-            </div>
+          {/* Bottom: two newer products side by side */}
 
-            <div>
-              <Card {...products[4]} height="h-[320px]" />
-            </div>
+          <div className="lg:col-span-3 grid md:grid-cols-2 gap-6">
+
+            <Card {...products[4]} height="h-[320px]" />
+
+            <Card {...products[5]} height="h-[320px]" />
 
           </div>
 

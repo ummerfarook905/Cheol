@@ -25,6 +25,10 @@ const products = [
     name: "Dielectric Potting Compound",
     path: "/dielectric-potting-compound",
   },
+  {
+    name: "Thermal Aerosol",
+    path: "/thermal-aerosol",
+  }
 ];
 
 export default function ProductsNavbar() {

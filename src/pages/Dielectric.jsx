@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import ProductsNavbar from "../components/ProductsNav";
 import ProductBanner from "../components/ProductBanner";
 
@@ -11,10 +11,14 @@ import Step1 from "../assets/dielectric/prepare.png";
 import Step2 from "../assets/dielectric/mix.png";
 import Step3 from "../assets/dielectric/apply.png";
 import Step4 from "../assets/dielectric/damp.png";
+import CatalogueFile from "../assets/Cheol_Korea_Dielectric_Potting_Compound_Catalogue.pdf";
 
 /* ---------------- Data (edit here) ---------------- */
 
-const VIDEO_URL = "https://youtu.be/bYVcuIr3RDI";
+const VIDEO_URL = "/public/videos/dielectric.mp4";
+
+// Catalogue PDF is imported above so Vite includes it in the production build
+const CATALOGUE_URL = CatalogueFile;
 
 // Each row: label + list of pills. `muted: true` = grey text pill.
 const ORDERING_INFO = [
@@ -165,11 +169,70 @@ function PhotoCard({ img, title, text, step }) {
   );
 }
 
+function VideoModal({ src, onClose }) {
+  const [error, setError] = useState("");
+
+  // Close with the Esc key and stop the page scrolling behind the pop-up
+  useEffect(() => {
+    const onKey = (e) => e.key === "Escape" && onClose();
+    document.addEventListener("keydown", onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prev;
+    };
+  }, [onClose]);
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Demo video"
+      onClick={onClose}
+      className="fixed inset-0 z-[1000] flex items-center justify-center bg-black/80 p-4"
+    >
+      <div className="relative w-full max-w-4xl" onClick={(e) => e.stopPropagation()}>
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close video"
+          className="absolute -top-11 right-0 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-white/15 text-2xl leading-none text-white transition-colors hover:bg-white/30"
+        >
+          ×
+        </button>
+        {error ? (
+          <div className="flex aspect-video w-full flex-col items-center justify-center rounded-xl bg-[#1b2a3a] p-6 text-center text-white">
+            <div className="text-lg font-bold">Video could not be played</div>
+            <p className="mt-2 max-w-md text-sm text-[#c3ccd8]">{error}</p>
+          </div>
+        ) : (
+          <video
+            src={src}
+            controls
+            autoPlay
+            playsInline
+            onError={() =>
+              setError(
+                "This video format is not supported by your browser. Please re-export it as MP4 (H.264)."
+              )
+            }
+            className="aspect-video w-full rounded-xl bg-black shadow-2xl"
+          >
+            Your browser does not support video playback.
+          </video>
+        )}
+      </div>
+    </div>
+  );
+}
+
 /* ---------------- Page ---------------- */
 
 export default function DielectricPottingCompoundPage() {
   const [activeTab, setActiveTab] = useState(TABS[0].id);
   const current = TABS.find((t) => t.id === activeTab);
+  const [showVideo, setShowVideo] = useState(false);
 
   return (
     <>
@@ -196,10 +259,10 @@ export default function DielectricPottingCompoundPage() {
           </div>
 
           <div>
-            <h1 className="mb-3 text-3xl font-extrabold uppercase leading-tight tracking-[0.01em] text-[#0d2240] sm:text-[40px]">
+            <h1 className="mb-3 text-2xl font-bold uppercase leading-tight tracking-[0.01em] text-[#0d2240] sm:text-[40px]">
               Dielectric Potting Compound
             </h1>
-            <p className="mb-[22px] text-sm leading-7 text-[#555f6d]">
+            <p className="mb-[22px] text-lg leading-7 text-[#555f6d]">
               Cheol Dielectric Potting Compound is a non-toxic, non-hazardous, non-corrosive,
               re-enterable compound rated up to IP68 (and beyond) for sealing and insulating
               electrical connections underground, underwater, or in damp and dusty environments.
@@ -231,17 +294,40 @@ export default function DielectricPottingCompoundPage() {
               <SpecRows rows={current.rows} />
             </div>
 
-            {/* <a
-              href={VIDEO_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-[18px] inline-flex items-center gap-2 rounded-full bg-[#1659a8] px-4 py-2.5 text-[13px] font-bold text-white no-underline transition-colors hover:bg-[#0d2240]"
-            >
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-4 w-4">
-                <path d="M8 5v14l11-7z" />
-              </svg>
-              Watch demonstration video
-            </a> */}
+            <div className="mt-[18px] flex flex-wrap gap-3">
+              <a
+                href={CATALOGUE_URL}
+                download="Cheol-Dielectric-Potting-Compound-Catalogue.pdf"
+                className="inline-flex items-center gap-2 rounded-full bg-[#e8711a] px-5 py-3 text-[13px] font-bold uppercase tracking-wide text-white no-underline shadow-[0_6px_16px_rgba(232,113,26,0.3)] transition-colors hover:bg-[#c95f12]"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                  className="h-4 w-4"
+                >
+                  <path d="M12 15V3" />
+                  <path d="m7 10 5 5 5-5" />
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                </svg>
+                Download Product Catalogue
+              </a>
+
+              <button
+                type="button"
+                onClick={() => setShowVideo(true)}
+                className="inline-flex cursor-pointer items-center gap-2 rounded-full border-2 border-[#0d2240] bg-white px-5 py-[10px] text-[13px] font-bold uppercase tracking-wide text-[#0d2240] transition-colors hover:bg-[#0d2240] hover:text-white"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-4 w-4">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+                Watch Demo Video
+              </button>
+            </div>
           </div>
         </section>
 
@@ -288,6 +374,8 @@ export default function DielectricPottingCompoundPage() {
           installation procedure must be taken from the manufacturer's official TDS.
         </p> */}
       </div>
+
+      {showVideo && <VideoModal src={VIDEO_URL} onClose={() => setShowVideo(false)} />}
     </>
   );
 }

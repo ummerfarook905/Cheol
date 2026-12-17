@@ -11,6 +11,7 @@ import TrayImage from "../assets/tray/tray.jpeg";
 import TrunkingImage from "../assets/trunking/trunking.jpeg";
 import SupportImage from "../assets/support/support.jpeg";
 import ProductImage from "../assets/images/Dielectric.png";
+import Red from "../assets/thermal/red.png";
 
 // ============================================================
 // QUALITY POINTS
@@ -66,6 +67,11 @@ const standards = [
     image: ProductImage,
     title: "RoHS · IEC 62321",
     subtitle: "Dielectric Potting Compound",
+  },
+  {
+    image: Red,
+    title: "EN 15276-1:2019",
+    subtitle: "Thermal Aerosol",
   },
 ];
 
