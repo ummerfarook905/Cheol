@@ -27,7 +27,7 @@ const CATALOGUE_URL = CatalogueFile;
 
 // Demo video file: put it in /public/videos/ with this exact name.
 // The button is hidden if this is set to "".
-const VIDEO_URL = "/public/videos/aerosol.mp4";
+const VIDEO_URL = "/videos/aerosol.mp4";
 
 // Each row: label + list of pills. `muted: true` = grey text pill.
 const ORDERING_INFO = [

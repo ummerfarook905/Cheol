@@ -15,7 +15,7 @@ import CatalogueFile from "../assets/Cheol_Korea_Dielectric_Potting_Compound_Cat
 
 /* ---------------- Data (edit here) ---------------- */
 
-const VIDEO_URL = "/public/videos/dielectric.mp4";
+const VIDEO_URL = "/videos/dielectric.mp4";
 
 // Catalogue PDF is imported above so Vite includes it in the production build
 const CATALOGUE_URL = CatalogueFile;
